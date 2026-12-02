@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="Pretendard, Malgun Gothic, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="330" fill="#ffffff"/>
+
+  <!-- Left container: choi-research-hub -->
+  <rect x="20" y="20" width="250" height="290" rx="6" fill="#e6e6e6" stroke="#111111" stroke-width="1.8"/>
+  <path d="M 20 26 a 6 6 0 0 1 6 -6 h 238 a 6 6 0 0 1 6 6 v 32 h -250 z" fill="#111111"/>
+  <text x="145" y="45" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">choi-research-hub</text>
+
+  <!-- Step 1: index.html -->
+  <rect x="48" y="76" width="196" height="42" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="48" y="76" width="24" height="22" rx="2" fill="#111111"/>
+  <text x="60" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1</text>
+  <text x="154" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">index.html</text>
+
+  <!-- tools.js -->
+  <rect x="48" y="130" width="196" height="40" rx="4" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="146" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">tools.js</text>
+
+  <!-- Step 2: PptShelf.html -->
+  <rect x="48" y="182" width="196" height="42" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="48" y="182" width="24" height="22" rx="2" fill="#111111"/>
+  <text x="60" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2</text>
+  <text x="154" y="208" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">PptShelf.html</text>
+
+  <!-- Step 3: gh-sync.js -->
+  <rect x="48" y="246" width="196" height="44" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="48" y="246" width="24" height="22" rx="2" fill="#111111"/>
+  <text x="60" y="261" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3</text>
+  <text x="154" y="273" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">gh-sync.js</text>
+
+  <!-- Internal vertical connectors in choi-research-hub -->
+  <line x1="146" y1="118" x2="146" y2="128" stroke="#111111" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="146" y1="170" x2="146" y2="180" stroke="#111111" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="146" y1="224" x2="146" y2="244" stroke="#111111" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <polyline points="48,97 34,97 34,268 46,268" fill="none" stroke="#595959" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Middle top container: Browser -->
+  <rect x="330" y="20" width="230" height="138" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+  <path d="M 330 26 a 6 6 0 0 1 6 -6 h 218 a 6 6 0 0 1 6 6 v 32 h -230 z" fill="#111111"/>
+  <text x="445" y="45" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Browser</text>
+
+  <rect x="358" y="82" width="174" height="52" rx="4" fill="#d9d9d9" stroke="#111111" stroke-width="1.5"/>
+  <text x="445" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">localStorage</text>
+
+  <!-- Middle target: PowerPoint -->
+  <rect x="330" y="176" width="230" height="54" rx="6" fill="#595959" stroke="#111111" stroke-width="1.8"/>
+  <text x="445" y="208" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">PowerPoint</text>
+
+  <!-- Right container: choi-research-hub-data -->
+  <rect x="620" y="20" width="260" height="290" rx="6" fill="#e6e6e6" stroke="#111111" stroke-width="1.8"/>
+  <path d="M 620 26 a 6 6 0 0 1 6 -6 h 248 a 6 6 0 0 1 6 6 v 32 h -260 z" fill="#111111"/>
+  <text x="750" y="45" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">choi-research-hub-data</text>
+
+  <rect x="646" y="242" width="208" height="52" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="750" y="273" text-anchor="middle" font-size="14" font-weight="700" fill="#111111">ppt-shelf.json</text>
+
+  <!-- Cross-column orthogonal arrows -->
+  <polyline points="244,195 294,195 294,108 356,108" fill="none" stroke="#111111" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <line x1="244" y1="209" x2="328" y2="209" stroke="#111111" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="244" y1="268" x2="644" y2="268" stroke="#111111" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+</svg>

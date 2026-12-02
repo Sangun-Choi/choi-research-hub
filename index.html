@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choi Research Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23E8436A'/%3E%3Cstop offset='1' stop-color='%23FF7A45'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='url(%23g)'/%3E%3Crect x='20' y='16' width='32' height='22' rx='4' fill='%23fff' opacity='.35'/%3E%3Crect x='12' y='23' width='32' height='23' rx='4' fill='%23fff'/%3E%3Crect x='16' y='27' width='16' height='3.5' rx='1.7' fill='%23E8436A'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0e0f1e;--rail:#121124;--ink:#f3f2fb;--mute:rgba(222,222,242,.6);--line:rgba(255,255,255,.08);--a0:#FF7A45;--a1:#E8436A}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 "Pretendard","Pretendard Variable","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--a0);outline-offset:2px}
+
+.shell{display:flex;height:100dvh;width:100%;overflow:hidden}
+.rail{width:82px;flex:none;background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:14px 8px 14px;gap:12px;z-index:10}
+.hub-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,122,69,.18),rgba(232,67,106,.18));border:1px solid rgba(255,122,69,.32);font-size:12px;font-weight:800;letter-spacing:.04em;color:#ffb499;user-select:none;flex:none}
+
+.tabs{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;overflow-y:auto;padding-top:6px}
+.tab{position:relative;width:100%;padding:10px 4px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mute);transition:background .2s,color .2s}
+.tab:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+.tab[aria-selected=true]{background:rgba(255,255,255,.09);color:var(--ink)}
+.tab[aria-selected=true]::before{content:"";position:absolute;left:-8px;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--a0),var(--a1))}
+.tab-ico{width:22px;height:22px;display:grid;place-items:center}
+.tab-ico svg{width:22px;height:22px;display:block}
+.tab[aria-selected=true] .tab-ico{color:var(--a0)}
+.tab-lbl{font-size:11px;font-weight:700;line-height:1.2;text-align:center;word-break:keep-all;max-width:100%}
+
+.rail-foot{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
+.sync-btn{position:relative;width:100%;padding:9px 4px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--mute);transition:background .2s,color .2s}
+.sync-btn:hover{background:rgba(255,255,255,.07);color:var(--ink)}
+.sync-ico{position:relative;width:22px;height:22px;display:grid;place-items:center}
+.sync-ico svg{width:19px;height:19px}
+.sdot{position:absolute;right:-1px;top:-1px;width:8px;height:8px;border-radius:50%;background:rgba(222,222,242,.42);border:1.5px solid var(--rail);transition:background .2s,box-shadow .2s}
+.sync-btn[data-s=synced] .sdot,.sync-btn[data-s=idle] .sdot{background:#10B981;box-shadow:0 0 6px rgba(16,185,129,.7)}
+.sync-btn[data-s=loading] .sdot,.sync-btn[data-s=saving] .sdot{background:#F59E0B;animation:spulse 1s ease-in-out infinite}
+.sync-btn[data-s=conflict] .sdot,.sync-btn[data-s=error] .sdot{background:#F43F5E;box-shadow:0 0 6px rgba(244,63,94,.75)}
+.sync-lbl{font-size:10.5px;font-weight:700;line-height:1.15;text-align:center}
+@keyframes spulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+
+.stage{flex:1;min-width:0;min-height:0;position:relative;background:var(--bg)}
+#toolFrame{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+
+@media (max-width:680px){
+  .shell{flex-direction:column}
+  .rail{width:100%;height:56px;flex-direction:row;border-right:0;border-bottom:1px solid var(--line);padding:0 10px;gap:8px}
+  .hub-mark{width:34px;height:34px;border-radius:10px;font-size:10.5px}
+  .tabs{flex-direction:row;padding-top:0;overflow-x:auto;overflow-y:hidden;gap:6px}
+  .tab{width:auto;flex-direction:row;padding:7px 12px;gap:7px;flex:none}
+  .tab[aria-selected=true]::before{left:10px;right:10px;top:auto;bottom:-8px;width:auto;height:3px;border-radius:3px 3px 0 0}
+  .tab-ico,.tab-ico svg{width:18px;height:18px}
+  .tab-lbl{font-size:12px;white-space:nowrap}
+  .rail-foot{width:auto;flex-direction:row;padding-top:0;padding-left:8px;border-top:0;border-left:1px solid var(--line)}
+  .sync-btn{width:auto;flex-direction:row;padding:7px 10px;gap:6px}
+  .sync-lbl{font-size:11.5px;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail" aria-label="연구 도구 탐색">
+    <div class="hub-mark" title="Choi Research Hub">CRH</div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="도구 목록"></nav>
+    <div class="rail-foot">
+      <button class="sync-btn" id="hubSyncBtn" data-s="unconfigured" title="GitHub 동기화 설정" aria-label="GitHub 동기화 설정">
+        <span class="sync-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.2 8.7 4 4 0 0 0 6.5 17h2"/>
+            <path d="M12 13v8"/>
+            <path d="m9.5 18.5 2.5 2.5 2.5-2.5"/>
+          </svg>
+          <span class="sdot"></span>
+        </span>
+        <span class="sync-lbl">동기화</span>
+      </button>
+    </div>
+  </aside>
+  <main class="stage">
+    <iframe id="toolFrame" title="활성 연구 도구" allow="clipboard-read; clipboard-write"></iframe>
+  </main>
+</div>
+
+<script src="./shared/tools.js"></script>
+<script src="./shared/gh-sync.js"></script>
+<script>
+(() => {
+  const tools = Array.isArray(window.RESEARCH_TOOLS) ? window.RESEARCH_TOOLS : [];
+  const tabsEl = document.getElementById("tabs");
+  const frame = document.getElementById("toolFrame");
+  const syncBtn = document.getElementById("hubSyncBtn");
+  const syncApi = window.ResearchSync;
+
+  let activeTool = null;
+  let lastToolState = {
+    status: syncApi && syncApi.isConfigured() ? "idle" : "unconfigured",
+    lastError: ""
+  };
+
+  const STATUS_TEXT = {
+    unconfigured: "미연결",
+    idle: "연결됨",
+    loading: "불러오는 중",
+    saving: "저장 중",
+    synced: "동기화됨",
+    conflict: "충돌 확인",
+    error: "동기화 오류"
+  };
+
+  function renderSyncStatus(state) {
+    if (!state) return;
+    lastToolState = state;
+    const st = state.status || (syncApi && syncApi.isConfigured() ? "idle" : "unconfigured");
+    syncBtn.dataset.s = st;
+    const label = STATUS_TEXT[st] || "동기화";
+    syncBtn.title = state.lastError || ("GitHub 동기화 · " + label);
+    syncBtn.querySelector(".sync-lbl").textContent = st === "conflict" ? "충돌" : "동기화";
+  }
+
+  function selectTool(id, updateHash = true) {
+    const target = tools.find(t => t.id === id) || tools[0];
+    if (!target) return;
+    const changed = !activeTool || activeTool.id !== target.id;
+    activeTool = target;
+
+    tabsEl.querySelectorAll(".tab").forEach(btn => {
+      const selected = btn.dataset.id === target.id;
+      btn.setAttribute("aria-selected", selected ? "true" : "false");
+    });
+
+    if (changed) {
+      frame.src = target.src;
+      frame.title = target.name;
+      document.title = `${target.name} · Choi Research Hub`;
+    }
+    if (updateHash && location.hash !== "#" + target.id) {
+      history.replaceState(null, "", "#" + target.id);
+    }
+  }
+
+  function buildTabs() {
+    tabsEl.innerHTML = "";
+    for (const tool of tools) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tab";
+      btn.role = "tab";
+      btn.dataset.id = tool.id;
+      btn.title = tool.description || tool.name;
+      btn.setAttribute("aria-selected", "false");
+      btn.innerHTML = `<span class="tab-ico">${tool.icon || ""}</span><span class="tab-lbl"></span>`;
+      btn.querySelector(".tab-lbl").textContent = tool.shortName || tool.name;
+      btn.addEventListener("click", () => selectTool(tool.id, true));
+      tabsEl.appendChild(btn);
+    }
+  }
+
+  function openHubSettings() {
+    if (!syncApi) return;
+    syncApi.openSettingsModal({
+      currentState: lastToolState,
+      onCleared: () => {
+        renderSyncStatus({ status: "unconfigured", lastError: "" });
+      }
+    });
+  }
+
+  syncBtn.addEventListener("click", openHubSettings);
+
+  if (syncApi) {
+    renderSyncStatus(lastToolState);
+    syncApi.subscribe(msg => {
+      if (!msg || !msg.type) return;
+      if (msg.type === "open-sync-settings") {
+        openHubSettings();
+      } else if (msg.type === "sync-status" && msg.state) {
+        renderSyncStatus(msg.state);
+      } else if (msg.type === "config-changed") {
+        renderSyncStatus({
+          status: syncApi.isConfigured() ? "idle" : "unconfigured",
+          lastError: ""
+        });
+      }
+    });
+  }
+
+  window.addEventListener("hashchange", () => {
+    const id = location.hash.replace(/^#/, "");
+    if (id) selectTool(id, false);
+  });
+
+  window.addEventListener("keydown", e => {
+    if (e.key !== "/") return;
+    const tag = document.activeElement ? document.activeElement.tagName : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || document.querySelector(".crh-veil")) return;
+    e.preventDefault();
+    if (syncApi) syncApi.broadcast({ type: "focus-search" });
+  });
+
+  buildTabs();
+  const initialId = location.hash.replace(/^#/, "");
+  selectTool(initialId, false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# 개인 데이터 백업 및 내부 작성 가이드라인 제외
+PptShelf/PPT Shelf 백업.json
+*백업*.json
+범용_기술보고서_작성_및_검토_가이드라인.md
+
+# OS / 편집기 임시 파일
+.DS_Store
+Thumbs.db
